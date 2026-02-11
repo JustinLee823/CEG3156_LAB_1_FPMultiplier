@@ -1,0 +1,85 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\edanc\Desktop\FP_Multiplier\simulation\qsim
+veightBitComparator
+Z1 IKeTC0PCzT`:XnoAShD3ZM2
+Z2 V4`F_B@CdCl8;MDHQX?X]e0
+Z3 dC:\Users\edanc\Desktop\FP_Multiplier\simulation\qsim
+Z4 w1770753507
+Z5 8FP_MUL.vo
+Z6 FFP_MUL.vo
+L0 31
+Z7 OV;L;10.1d;51
+r1
+31
+Z8 o-work work -O0
+Z9 neight@bit@comparator
+!i10b 1
+Z10 !s100 0@Pc?m<kb0XR58ZcOH7TO3
+!s85 0
+Z11 !s108 1770753508.770000
+Z12 !s107 FP_MUL.vo|
+Z13 !s90 -work|work|FP_MUL.vo|
+!s101 -O0
+veightBitComparator_vlg_check_tst
+!i10b 1
+!s100 =FX41c;F:53S:d1089ZOa3
+I6[NedQ5FNAH8LL8@m8Wmc3
+V97bOD_kRT;Z90z6kmO:H22
+R3
+Z14 w1770753506
+Z15 8FP_MUL.vt
+Z16 FFP_MUL.vt
+L0 59
+R7
+r1
+!s85 0
+31
+Z17 !s108 1770753508.868000
+Z18 !s107 FP_MUL.vt|
+Z19 !s90 -work|work|FP_MUL.vt|
+!s101 -O0
+R8
+neight@bit@comparator_vlg_check_tst
+veightBitComparator_vlg_sample_tst
+!i10b 1
+!s100 oWHe7g?ALzGlQbPfKZQB<1
+IM0[EQRV1Bz^:^BTM`b>XE1
+VZhI:QnKb2O2ml<OL]SdY20
+R3
+R14
+R15
+R16
+L0 29
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R8
+neight@bit@comparator_vlg_sample_tst
+veightBitComparator_vlg_vec_tst
+!i10b 1
+!s100 SQJB4j4AA9VVZ>`QLmzBR3
+I799D`jAPNd[bfm8_eJW802
+V2AK0<Iode?_;Z>Il2_i8A2
+R3
+R14
+R15
+R16
+L0 213
+R7
+r1
+!s85 0
+31
+R17
+R18
+R19
+!s101 -O0
+R8
+neight@bit@comparator_vlg_vec_tst

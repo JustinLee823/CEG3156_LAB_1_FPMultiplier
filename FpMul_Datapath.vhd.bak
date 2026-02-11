@@ -1,0 +1,5 @@
+Library IEEE;
+use ieee.std_logic_1164;
+
+Entity FpMul_Datapath is
+	

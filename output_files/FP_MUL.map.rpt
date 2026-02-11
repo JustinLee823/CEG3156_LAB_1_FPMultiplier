@@ -1,0 +1,1171 @@
+Analysis & Synthesis report for FP_MUL
+Tue Feb 10 21:59:35 2026
+Quartus II 64-Bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. General Register Statistics
+ 10. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF6"
+ 11. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF5"
+ 12. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF4"
+ 13. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF3"
+ 14. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF2"
+ 15. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF1"
+ 16. Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF0"
+ 17. Port Connectivity Checks: "FpMulControl:Control_Path"
+ 18. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF0"
+ 19. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF1"
+ 20. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF2"
+ 21. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF3"
+ 22. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF4"
+ 23. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF5"
+ 24. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF6"
+ 25. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF7"
+ 26. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF8"
+ 27. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_8"
+ 28. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg"
+ 29. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS8"
+ 30. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS7"
+ 31. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS6"
+ 32. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS5"
+ 33. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS4"
+ 34. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS3"
+ 35. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS2"
+ 36. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS1"
+ 37. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS0"
+ 38. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8"
+ 39. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7"
+ 40. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6"
+ 41. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5"
+ 42. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4"
+ 43. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3"
+ 44. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2"
+ 45. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1"
+ 46. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0"
+ 47. Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier"
+ 48. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantBReg"
+ 49. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b0"
+ 50. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b1"
+ 51. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b2"
+ 52. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b3"
+ 53. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b4"
+ 54. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b5"
+ 55. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b6"
+ 56. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b7"
+ 57. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b8"
+ 58. Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg"
+ 59. Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux"
+ 60. Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitAdder:expoAdder2"
+ 61. Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2"
+ 62. Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1"
+ 63. Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitAdder:expoAdder1"
+ 64. Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoBComp"
+ 65. Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp7"
+ 66. Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoAComp"
+ 67. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoBReg"
+ 68. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b0"
+ 69. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b1"
+ 70. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b2"
+ 71. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b3"
+ 72. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b4"
+ 73. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b5"
+ 74. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b6"
+ 75. Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg"
+ 76. Elapsed Time Per Partition
+ 77. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Tue Feb 10 21:59:35 2026           ;
+; Quartus II 64-Bit Version          ; 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition ;
+; Revision Name                      ; FP_MUL                                          ;
+; Top-level Entity Name              ; FP_MUL                                          ;
+; Family                             ; Cyclone IV E                                    ;
+; Total logic elements               ; 262                                             ;
+;     Total combinational functions  ; 243                                             ;
+;     Dedicated logic registers      ; 37                                              ;
+; Total registers                    ; 37                                              ;
+; Total pins                         ; 51                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                        ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                     ; Setting            ; Default Value      ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                     ; EP4CE115F29C7      ;                    ;
+; Top-level entity name                                                      ; FP_MUL             ; FP_MUL             ;
+; Family name                                                                ; Cyclone IV E       ; Cyclone IV GX      ;
+; Use smart compilation                                                      ; Off                ; Off                ;
+; Enable parallel Assembler and TimeQuest Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                                ; Off                ; Off                ;
+; Restructure Multiplexers                                                   ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                                        ; Off                ; Off                ;
+; Preserve fewer node names                                                  ; On                 ; On                 ;
+; Disable OpenCore Plus hardware evaluation                                  ; Off                ; Off                ;
+; Verilog Version                                                            ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                               ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                   ; Auto               ; Auto               ;
+; Safe State Machine                                                         ; Off                ; Off                ;
+; Extract Verilog State Machines                                             ; On                 ; On                 ;
+; Extract VHDL State Machines                                                ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                          ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                 ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                             ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                    ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                  ; On                 ; On                 ;
+; Parallel Synthesis                                                         ; On                 ; On                 ;
+; DSP Block Balancing                                                        ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                         ; On                 ; On                 ;
+; Power-Up Don't Care                                                        ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                               ; Off                ; Off                ;
+; Remove Duplicate Registers                                                 ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                       ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                     ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                      ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                  ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                       ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                        ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                             ; Off                ; Off                ;
+; Optimization Technique                                                     ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                         ; 70                 ; 70                 ;
+; Auto Carry Chains                                                          ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                       ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                      ; Off                ; Off                ;
+; Auto ROM Replacement                                                       ; On                 ; On                 ;
+; Auto RAM Replacement                                                       ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                 ; On                 ; On                 ;
+; Auto Shift Register Replacement                                            ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                            ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                              ; On                 ; On                 ;
+; Strict RAM Replacement                                                     ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                          ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                     ; Off                ; Off                ;
+; Auto RAM Block Balancing                                                   ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                      ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                         ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                              ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                        ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                          ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                    ; On                 ; On                 ;
+; Report Parameter Settings                                                  ; On                 ; On                 ;
+; Report Source Assignments                                                  ; On                 ; On                 ;
+; Report Connectivity Checks                                                 ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                         ; Off                ; Off                ;
+; Synchronization Register Chain Length                                      ; 2                  ; 2                  ;
+; PowerPlay Power Optimization                                               ; Normal compilation ; Normal compilation ;
+; HDL message level                                                          ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                            ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                   ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                         ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                  ; 100                ; 100                ;
+; Clock MUX Protection                                                       ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                ; Off                ; Off                ;
+; Block Design Naming                                                        ; Auto               ; Auto               ;
+; SDC constraint protection                                                  ; Off                ; Off                ;
+; Synthesis Effort                                                           ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal               ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                       ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                         ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                     ; On                 ; On                 ;
+; Synthesis Seed                                                             ; 1                  ; 1                  ;
++----------------------------------------------------------------------------+--------------------+--------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 8      ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                         ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                  ; Library ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------+---------+
+; nineBitAdder.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/nineBitAdder.vhd         ;         ;
+; nineBitShiftRegister.vhd         ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/nineBitShiftRegister.vhd ;         ;
+; mux2to1_1bit.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/mux2to1_1bit.vhd         ;         ;
+; mux2to1_7bit.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/mux2to1_7bit.vhd         ;         ;
+; eightBitAdder.vhd                ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/eightBitAdder.vhd        ;         ;
+; onebitcomparator.vhd             ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/onebitcomparator.vhd     ;         ;
+; sevenBitRegister.vhd             ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/sevenBitRegister.vhd     ;         ;
+; enardFF_2.vhd                    ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/enardFF_2.vhd            ;         ;
+; eightBitComparator.vhd           ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/eightBitComparator.vhd   ;         ;
+; FP_MUL.vhd                       ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/FP_MUL.vhd               ;         ;
+; mux2to1_9bit.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/mux2to1_9bit.vhd         ;         ;
+; multiplier_9bit.vhd              ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/multiplier_9bit.vhd      ;         ;
+; FpMulControl.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/FpMulControl.vhd         ;         ;
+; FpMul_Datapath.vhd               ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/FpMul_Datapath.vhd       ;         ;
+; mux2to1_8bit.vhd                 ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/mux2to1_8bit.vhd         ;         ;
+; nineBitRegister.vhd              ; yes             ; User VHDL File  ; C:/Users/edanc/Desktop/FP_Multiplier/nineBitRegister.vhd      ;         ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                ;
++---------------------------------------------+--------------+
+; Resource                                    ; Usage        ;
++---------------------------------------------+--------------+
+; Estimated Total logic elements              ; 262          ;
+;                                             ;              ;
+; Total combinational functions               ; 243          ;
+; Logic element usage by number of LUT inputs ;              ;
+;     -- 4 input functions                    ; 150          ;
+;     -- 3 input functions                    ; 23           ;
+;     -- <=2 input functions                  ; 70           ;
+;                                             ;              ;
+; Logic elements by mode                      ;              ;
+;     -- normal mode                          ; 243          ;
+;     -- arithmetic mode                      ; 0            ;
+;                                             ;              ;
+; Total registers                             ; 37           ;
+;     -- Dedicated logic registers            ; 37           ;
+;     -- I/O registers                        ; 0            ;
+;                                             ;              ;
+; I/O pins                                    ; 51           ;
+; Embedded Multiplier 9-bit elements          ; 0            ;
+; Maximum fan-out node                        ; GClock~input ;
+; Maximum fan-out                             ; 37           ;
+; Total fan-out                               ; 1034         ;
+; Average fan-out                             ; 2.71         ;
++---------------------------------------------+--------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                               ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
+; Compilation Hierarchy Node            ; LC Combinationals ; LC Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                            ; Library Name ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
+; |FP_MUL                               ; 243 (0)           ; 37 (0)       ; 0           ; 0            ; 0       ; 0         ; 51   ; 0            ; |FP_MUL                                                                                        ; work         ;
+;    |FpMulControl:Control_Path|        ; 4 (4)             ; 4 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMulControl:Control_Path                                                              ; work         ;
+;       |enARdFF_2:dFF0|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF0                                               ; work         ;
+;       |enARdFF_2:dFF2|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF2                                               ; work         ;
+;       |enARdFF_2:dFF3|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF3                                               ; work         ;
+;       |enARdFF_2:dFF4|                ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF4                                               ; work         ;
+;    |FpMul_Datapath:Datapath|          ; 239 (1)           ; 33 (0)       ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath                                                                ; work         ;
+;       |eightBitAdder:expoAdder1|      ; 10 (10)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|eightBitAdder:expoAdder1                                       ; work         ;
+;       |eightBitAdder:expoAdder2|      ; 13 (13)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|eightBitAdder:expoAdder2                                       ; work         ;
+;       |eightBitComparator:expoAComp|  ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp                                   ; work         ;
+;       |eightBitComparator:expoBComp|  ; 4 (4)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp                                   ; work         ;
+;       |multiplier_9bit:multiplier|    ; 193 (0)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier                                     ; work         ;
+;          |mux2to1_9bit:mux1|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux2|          ; 6 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux6 ; work         ;
+;          |mux2to1_9bit:mux3|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux4|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux5|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux6|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux7|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux7 ; work         ;
+;          |mux2to1_9bit:mux8|          ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8                   ; work         ;
+;             |mux2to1_1bit:mux1|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux1 ; work         ;
+;             |mux2to1_1bit:mux2|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux2 ; work         ;
+;             |mux2to1_1bit:mux3|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux3 ; work         ;
+;             |mux2to1_1bit:mux4|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux4 ; work         ;
+;             |mux2to1_1bit:mux5|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux5 ; work         ;
+;             |mux2to1_1bit:mux6|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux6 ; work         ;
+;             |mux2to1_1bit:mux7|       ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux7 ; work         ;
+;          |nineBitAdder:SUMS1|         ; 13 (13)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS1                  ; work         ;
+;          |nineBitAdder:SUMS2|         ; 19 (19)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS2                  ; work         ;
+;          |nineBitAdder:SUMS3|         ; 20 (20)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS3                  ; work         ;
+;          |nineBitAdder:SUMS4|         ; 17 (17)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS4                  ; work         ;
+;          |nineBitAdder:SUMS5|         ; 16 (16)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS5                  ; work         ;
+;          |nineBitAdder:SUMS6|         ; 20 (20)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS6                  ; work         ;
+;          |nineBitAdder:SUMS7|         ; 17 (17)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS7                  ; work         ;
+;          |nineBitAdder:SUMS8|         ; 16 (16)           ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS8                  ; work         ;
+;       |mux2to1_7bit:overflowMux|      ; 7 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux                                       ; work         ;
+;          |mux2to1_1bit:mux0|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux0                     ; work         ;
+;          |mux2to1_1bit:mux1|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux1                     ; work         ;
+;          |mux2to1_1bit:mux2|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux2                     ; work         ;
+;          |mux2to1_1bit:mux3|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux3                     ; work         ;
+;          |mux2to1_1bit:mux4|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux4                     ; work         ;
+;          |mux2to1_1bit:mux5|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux5                     ; work         ;
+;          |mux2to1_1bit:mux6|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux6                     ; work         ;
+;       |mux2to1_8bit:incrementMux1|    ; 5 (0)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1                                     ; work         ;
+;          |mux2to1_1bit:mux0|          ; 1 (1)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux0                   ; work         ;
+;          |mux2to1_1bit:mux2|          ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux2                   ; work         ;
+;          |mux2to1_1bit:mux4|          ; 2 (2)             ; 0 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux4                   ; work         ;
+;       |nineBitRegister:mantAReg|      ; 0 (0)             ; 8 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg                                       ; work         ;
+;          |enARdFF_2:b0|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b0                          ; work         ;
+;          |enARdFF_2:b1|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b1                          ; work         ;
+;          |enARdFF_2:b2|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b2                          ; work         ;
+;          |enARdFF_2:b3|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b3                          ; work         ;
+;          |enARdFF_2:b4|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b4                          ; work         ;
+;          |enARdFF_2:b5|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b5                          ; work         ;
+;          |enARdFF_2:b6|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b6                          ; work         ;
+;          |enARdFF_2:b7|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b7                          ; work         ;
+;       |nineBitRegister:mantBReg|      ; 0 (0)             ; 9 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg                                       ; work         ;
+;          |enARdFF_2:b0|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b0                          ; work         ;
+;          |enARdFF_2:b1|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b1                          ; work         ;
+;          |enARdFF_2:b2|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b2                          ; work         ;
+;          |enARdFF_2:b3|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b3                          ; work         ;
+;          |enARdFF_2:b4|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b4                          ; work         ;
+;          |enARdFF_2:b5|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b5                          ; work         ;
+;          |enARdFF_2:b6|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b6                          ; work         ;
+;          |enARdFF_2:b7|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b7                          ; work         ;
+;          |enARdFF_2:b8|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b8                          ; work         ;
+;       |nineBitShiftRegister:mantSReg| ; 2 (1)             ; 9 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg                                  ; work         ;
+;          |enARdFF_2:dFF0|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF0                   ; work         ;
+;          |enARdFF_2:dFF1|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF1                   ; work         ;
+;          |enARdFF_2:dFF2|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF2                   ; work         ;
+;          |enARdFF_2:dFF3|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF3                   ; work         ;
+;          |enARdFF_2:dFF4|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF4                   ; work         ;
+;          |enARdFF_2:dFF5|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF5                   ; work         ;
+;          |enARdFF_2:dFF6|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF6                   ; work         ;
+;          |enARdFF_2:dFF7|             ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF7                   ; work         ;
+;          |enARdFF_2:dFF8|             ; 1 (1)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF8                   ; work         ;
+;       |sevenBitRegister:expoSReg|     ; 0 (0)             ; 7 (0)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg                                      ; work         ;
+;          |enARdFF_2:b0|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b0                         ; work         ;
+;          |enARdFF_2:b1|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b1                         ; work         ;
+;          |enARdFF_2:b2|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b2                         ; work         ;
+;          |enARdFF_2:b3|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b3                         ; work         ;
+;          |enARdFF_2:b4|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b4                         ; work         ;
+;          |enARdFF_2:b5|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b5                         ; work         ;
+;          |enARdFF_2:b6|               ; 0 (0)             ; 1 (1)        ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b6                         ; work         ;
++---------------------------------------+-------------------+--------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------------------------------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                    ;
++---------------------------------------------------------------------+---------------------------------------------------------------------------------+
+; Register name                                                       ; Reason for Removal                                                              ;
++---------------------------------------------------------------------+---------------------------------------------------------------------------------+
+; FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b8|int_q ; Merged with FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b8|int_q ;
+; Total Number of Removed Registers = 1                               ;                                                                                 ;
++---------------------------------------------------------------------+---------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 37    ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 8     ;
+; Number of registers using Asynchronous Clear ; 37    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 32    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF6"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF5"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF4"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF3"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF2"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF1"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path|enARdFF_2:dFF0"                                               ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; i_d      ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; i_enable ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; o_qbar   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMulControl:Control_Path"                                                          ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; done ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF0"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF1"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF2"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF3"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF4"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF5"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF6"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF7"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF8"                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_8" ;
++------+-------+----------+--------------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                        ;
++------+-------+----------+--------------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at VCC                                                                   ;
+; b    ; Input ; Info     ; Stuck at GND                                                                   ;
++------+-------+----------+--------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg"                                    ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; o_value[8] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS8" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS7" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS6" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS5" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS4" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS3" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS2" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS1" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS0" ;
++------+-------+----------+-------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                 ;
++------+-------+----------+-------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                            ;
+; c_in ; Input ; Info     ; Stuck at GND                                                            ;
++------+-------+----------+-------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0" ;
++------+-------+----------+------------------------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                                                ;
++------+-------+----------+------------------------------------------------------------------------+
+; a    ; Input ; Info     ; Stuck at GND                                                           ;
++------+-------+----------+------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|multiplier_9bit:multiplier"                                    ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; s[8..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantBReg" ;
++------------+-------+----------+----------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                      ;
++------------+-------+----------+----------------------------------------------+
+; i_value[8] ; Input ; Info     ; Stuck at VCC                                 ;
++------------+-------+----------+----------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b0"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b1"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b2"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b3"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b4"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b5"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b6"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b7"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b8"                        ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|nineBitRegister:mantAReg" ;
++------------+-------+----------+----------------------------------------------+
+; Port       ; Type  ; Severity ; Details                                      ;
++------------+-------+----------+----------------------------------------------+
+; i_value[8] ; Input ; Info     ; Stuck at VCC                                 ;
++------------+-------+----------+----------------------------------------------+
+
+
++------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux" ;
++------+-------+----------+----------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                            ;
++------+-------+----------+----------------------------------------------------+
+; b    ; Input ; Info     ; Stuck at VCC                                       ;
++------+-------+----------+----------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitAdder:expoAdder2"                                     ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; i_cin  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; o_cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2" ;
++---------+-------+----------+---------------------------------------------------+
+; Port    ; Type  ; Severity ; Details                                           ;
++---------+-------+----------+---------------------------------------------------+
+; a[7..6] ; Input ; Info     ; Stuck at VCC                                      ;
+; a[5..1] ; Input ; Info     ; Stuck at GND                                      ;
+; a[0]    ; Input ; Info     ; Stuck at VCC                                      ;
+; b[7..1] ; Input ; Info     ; Stuck at GND                                      ;
+; b[0]    ; Input ; Info     ; Stuck at VCC                                      ;
++---------+-------+----------+---------------------------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1" ;
++------+-------+----------+------------------------------------------------------+
+; Port ; Type  ; Severity ; Details                                              ;
++------+-------+----------+------------------------------------------------------+
+; b[7] ; Input ; Info     ; Stuck at GND                                         ;
++------+-------+----------+------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitAdder:expoAdder1"                                     ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; i_a[7] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; i_b[7] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; i_cin  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; o_cout ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoBComp"                                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; i_a[7] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; o_gt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; o_lt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp7" ;
++--------------+-------+----------+-----------------------------------------------------------------------+
+; Port         ; Type  ; Severity ; Details                                                               ;
++--------------+-------+----------+-----------------------------------------------------------------------+
+; i_gtprevious ; Input ; Info     ; Stuck at GND                                                          ;
+; i_ltprevious ; Input ; Info     ; Stuck at GND                                                          ;
++--------------+-------+----------+-----------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|eightBitComparator:expoAComp"                                 ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; i_a[7] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; o_gt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; o_lt   ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoBReg"                                     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; o_value ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b0"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b1"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b2"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b3"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b4"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b5"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b6"                       ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; Port   ; Type   ; Severity ; Details                                                                             ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+; o_qbar ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++--------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg"                                     ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; o_value ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 64-Bit Analysis & Synthesis
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Feb 10 21:59:32 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off FP_MUL -c FP_MUL
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (12021): Found 2 design units, including 1 entities, in source file ninebitadder.vhd
+    Info (12022): Found design unit 1: nineBitAdder-rtl
+    Info (12023): Found entity 1: nineBitAdder
+Info (12021): Found 2 design units, including 1 entities, in source file mult_4bit.vhd
+    Info (12022): Found design unit 1: Mult_4bit-rtl
+    Info (12023): Found entity 1: Mult_4bit
+Info (12021): Found 2 design units, including 1 entities, in source file ninebitshiftregister.vhd
+    Info (12022): Found design unit 1: nineBitShiftRegister-rtl
+    Info (12023): Found entity 1: nineBitShiftRegister
+Info (12021): Found 2 design units, including 1 entities, in source file mux2to1_1bit.vhd
+    Info (12022): Found design unit 1: mux2to1_1bit-rtl
+    Info (12023): Found entity 1: mux2to1_1bit
+Info (12021): Found 2 design units, including 1 entities, in source file mux2to1_7bit.vhd
+    Info (12022): Found design unit 1: mux2to1_7bit-structural
+    Info (12023): Found entity 1: mux2to1_7bit
+Info (12021): Found 2 design units, including 1 entities, in source file eightbitadder.vhd
+    Info (12022): Found design unit 1: eightBitAdder-rtl
+    Info (12023): Found entity 1: eightBitAdder
+Info (12021): Found 2 design units, including 1 entities, in source file onebitcomparator.vhd
+    Info (12022): Found design unit 1: oneBitComparator-rtl
+    Info (12023): Found entity 1: oneBitComparator
+Info (12021): Found 2 design units, including 1 entities, in source file sevenbitcomparator.vhd
+    Info (12022): Found design unit 1: sevenBitComparator-rtl
+    Info (12023): Found entity 1: sevenBitComparator
+Info (12021): Found 2 design units, including 1 entities, in source file sevenbitregister.vhd
+    Info (12022): Found design unit 1: sevenBitRegister-rtl
+    Info (12023): Found entity 1: sevenBitRegister
+Info (12021): Found 2 design units, including 1 entities, in source file enardff_2.vhd
+    Info (12022): Found design unit 1: enARdFF_2-rtl
+    Info (12023): Found entity 1: enARdFF_2
+Info (12021): Found 2 design units, including 1 entities, in source file eightbitcomparator.vhd
+    Info (12022): Found design unit 1: eightBitComparator-rtl
+    Info (12023): Found entity 1: eightBitComparator
+Info (12021): Found 2 design units, including 1 entities, in source file fp_mul.vhd
+    Info (12022): Found design unit 1: FP_MUL-rtl
+    Info (12023): Found entity 1: FP_MUL
+Info (12021): Found 2 design units, including 1 entities, in source file full_adder.vhd
+    Info (12022): Found design unit 1: Full_Adder-rtl
+    Info (12023): Found entity 1: Full_Adder
+Info (12021): Found 2 design units, including 1 entities, in source file mux2to1_9bit.vhd
+    Info (12022): Found design unit 1: mux2to1_9bit-structural
+    Info (12023): Found entity 1: mux2to1_9bit
+Info (12021): Found 2 design units, including 1 entities, in source file multiplier_9bit.vhd
+    Info (12022): Found design unit 1: multiplier_9bit-rtl
+    Info (12023): Found entity 1: multiplier_9bit
+Info (12021): Found 2 design units, including 1 entities, in source file fpmulcontrol.vhd
+    Info (12022): Found design unit 1: FpMulControl-rtl
+    Info (12023): Found entity 1: FpMulControl
+Info (12021): Found 2 design units, including 1 entities, in source file fpmul_datapath.vhd
+    Info (12022): Found design unit 1: FpMul_Datapath-rtl
+    Info (12023): Found entity 1: FpMul_Datapath
+Info (12021): Found 2 design units, including 1 entities, in source file mux2to1_8bit.vhd
+    Info (12022): Found design unit 1: mux2to1_8bit-structural
+    Info (12023): Found entity 1: mux2to1_8bit
+Info (12021): Found 2 design units, including 1 entities, in source file ninebitregister.vhd
+    Info (12022): Found design unit 1: nineBitRegister-rtl
+    Info (12023): Found entity 1: nineBitRegister
+Info (12127): Elaborating entity "FP_MUL" for the top level hierarchy
+Info (12128): Elaborating entity "FpMul_Datapath" for hierarchy "FpMul_Datapath:Datapath"
+Warning (10036): Verilog HDL or VHDL warning at FpMul_Datapath.vhd(23): object "o_exA" assigned a value but never read
+Warning (10036): Verilog HDL or VHDL warning at FpMul_Datapath.vhd(23): object "o_exB" assigned a value but never read
+Info (12128): Elaborating entity "sevenBitRegister" for hierarchy "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg"
+Warning (10036): Verilog HDL or VHDL warning at sevenBitRegister.vhd(14): object "int_notValue" assigned a value but never read
+Info (12128): Elaborating entity "enARdFF_2" for hierarchy "FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b6"
+Info (12128): Elaborating entity "eightBitComparator" for hierarchy "FpMul_Datapath:Datapath|eightBitComparator:expoAComp"
+Info (12128): Elaborating entity "oneBitComparator" for hierarchy "FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp7"
+Info (12128): Elaborating entity "eightBitAdder" for hierarchy "FpMul_Datapath:Datapath|eightBitAdder:expoAdder1"
+Info (12128): Elaborating entity "mux2to1_8bit" for hierarchy "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1"
+Info (12128): Elaborating entity "mux2to1_1bit" for hierarchy "FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux0"
+Info (12128): Elaborating entity "mux2to1_7bit" for hierarchy "FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux"
+Info (12128): Elaborating entity "nineBitRegister" for hierarchy "FpMul_Datapath:Datapath|nineBitRegister:mantAReg"
+Warning (10036): Verilog HDL or VHDL warning at nineBitRegister.vhd(14): object "int_notValue" assigned a value but never read
+Info (12128): Elaborating entity "multiplier_9bit" for hierarchy "FpMul_Datapath:Datapath|multiplier_9bit:multiplier"
+Info (12128): Elaborating entity "mux2to1_9bit" for hierarchy "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0"
+Info (12128): Elaborating entity "nineBitAdder" for hierarchy "FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS0"
+Info (12128): Elaborating entity "nineBitShiftRegister" for hierarchy "FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg"
+Info (12128): Elaborating entity "FpMulControl" for hierarchy "FpMulControl:Control_Path"
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 313 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 34 input pins
+    Info (21059): Implemented 17 output pins
+    Info (21061): Implemented 262 logic cells
+Info: Quartus II 64-Bit Analysis & Synthesis was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 4641 megabytes
+    Info: Processing ended: Tue Feb 10 21:59:35 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:02
+
+

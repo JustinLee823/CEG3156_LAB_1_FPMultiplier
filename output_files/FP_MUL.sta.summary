@@ -1,0 +1,41 @@
+------------------------------------------------------------
+TimeQuest Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'GClock'
+Slack : -11.739
+TNS   : -157.506
+
+Type  : Slow 1200mV 85C Model Hold 'GClock'
+Slack : 0.403
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'GClock'
+Slack : -3.000
+TNS   : -50.545
+
+Type  : Slow 1200mV 0C Model Setup 'GClock'
+Slack : -10.533
+TNS   : -140.150
+
+Type  : Slow 1200mV 0C Model Hold 'GClock'
+Slack : 0.355
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'GClock'
+Slack : -3.000
+TNS   : -50.545
+
+Type  : Fast 1200mV 0C Model Setup 'GClock'
+Slack : -5.256
+TNS   : -61.609
+
+Type  : Fast 1200mV 0C Model Hold 'GClock'
+Slack : 0.182
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'GClock'
+Slack : -3.000
+TNS   : -42.331
+
+------------------------------------------------------------

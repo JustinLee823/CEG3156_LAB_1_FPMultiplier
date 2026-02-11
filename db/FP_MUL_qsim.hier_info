@@ -1,0 +1,3493 @@
+|FP_MUL
+GClock => FpMul_Datapath:Datapath.GClock
+GClock => FpMulControl:Control_Path.Gclock
+GReset => FpMul_Datapath:Datapath.GReset
+GReset => FpMulControl:Control_Path.Greset
+SignA => FpMul_Datapath:Datapath.SignA
+SignB => FpMul_Datapath:Datapath.SignB
+MantissaA[0] => FpMul_Datapath:Datapath.MantissaA[0]
+MantissaA[1] => FpMul_Datapath:Datapath.MantissaA[1]
+MantissaA[2] => FpMul_Datapath:Datapath.MantissaA[2]
+MantissaA[3] => FpMul_Datapath:Datapath.MantissaA[3]
+MantissaA[4] => FpMul_Datapath:Datapath.MantissaA[4]
+MantissaA[5] => FpMul_Datapath:Datapath.MantissaA[5]
+MantissaA[6] => FpMul_Datapath:Datapath.MantissaA[6]
+MantissaA[7] => FpMul_Datapath:Datapath.MantissaA[7]
+MantissaB[0] => FpMul_Datapath:Datapath.MantissaB[0]
+MantissaB[1] => FpMul_Datapath:Datapath.MantissaB[1]
+MantissaB[2] => FpMul_Datapath:Datapath.MantissaB[2]
+MantissaB[3] => FpMul_Datapath:Datapath.MantissaB[3]
+MantissaB[4] => FpMul_Datapath:Datapath.MantissaB[4]
+MantissaB[5] => FpMul_Datapath:Datapath.MantissaB[5]
+MantissaB[6] => FpMul_Datapath:Datapath.MantissaB[6]
+MantissaB[7] => FpMul_Datapath:Datapath.MantissaB[7]
+ExponentA[0] => FpMul_Datapath:Datapath.ExponentA[0]
+ExponentA[1] => FpMul_Datapath:Datapath.ExponentA[1]
+ExponentA[2] => FpMul_Datapath:Datapath.ExponentA[2]
+ExponentA[3] => FpMul_Datapath:Datapath.ExponentA[3]
+ExponentA[4] => FpMul_Datapath:Datapath.ExponentA[4]
+ExponentA[5] => FpMul_Datapath:Datapath.ExponentA[5]
+ExponentA[6] => FpMul_Datapath:Datapath.ExponentA[6]
+ExponentB[0] => FpMul_Datapath:Datapath.ExponentB[0]
+ExponentB[1] => FpMul_Datapath:Datapath.ExponentB[1]
+ExponentB[2] => FpMul_Datapath:Datapath.ExponentB[2]
+ExponentB[3] => FpMul_Datapath:Datapath.ExponentB[3]
+ExponentB[4] => FpMul_Datapath:Datapath.ExponentB[4]
+ExponentB[5] => FpMul_Datapath:Datapath.ExponentB[5]
+ExponentB[6] => FpMul_Datapath:Datapath.ExponentB[6]
+MantissaOut[0] <= FpMul_Datapath:Datapath.MantissaOut[0]
+MantissaOut[1] <= FpMul_Datapath:Datapath.MantissaOut[1]
+MantissaOut[2] <= FpMul_Datapath:Datapath.MantissaOut[2]
+MantissaOut[3] <= FpMul_Datapath:Datapath.MantissaOut[3]
+MantissaOut[4] <= FpMul_Datapath:Datapath.MantissaOut[4]
+MantissaOut[5] <= FpMul_Datapath:Datapath.MantissaOut[5]
+MantissaOut[6] <= FpMul_Datapath:Datapath.MantissaOut[6]
+MantissaOut[7] <= FpMul_Datapath:Datapath.MantissaOut[7]
+ExponentOut[0] <= FpMul_Datapath:Datapath.ExponentOut[0]
+ExponentOut[1] <= FpMul_Datapath:Datapath.ExponentOut[1]
+ExponentOut[2] <= FpMul_Datapath:Datapath.ExponentOut[2]
+ExponentOut[3] <= FpMul_Datapath:Datapath.ExponentOut[3]
+ExponentOut[4] <= FpMul_Datapath:Datapath.ExponentOut[4]
+ExponentOut[5] <= FpMul_Datapath:Datapath.ExponentOut[5]
+ExponentOut[6] <= FpMul_Datapath:Datapath.ExponentOut[6]
+SignOut <= FpMul_Datapath:Datapath.SignOut
+Overflow <= FpMul_Datapath:Datapath.Overflow
+
+
+|FP_MUL|FpMul_Datapath:Datapath
+GClock => sevenBitRegister:expoAReg.i_clock
+GClock => sevenBitRegister:expoBReg.i_clock
+GClock => sevenBitRegister:expoSReg.i_clock
+GClock => nineBitRegister:mantAReg.i_clock
+GClock => nineBitRegister:mantBReg.i_clock
+GClock => nineBitShiftRegister:mantSReg.i_clock
+GReset => sevenBitRegister:expoAReg.i_resetBar
+GReset => sevenBitRegister:expoBReg.i_resetBar
+GReset => sevenBitRegister:expoSReg.i_resetBar
+GReset => nineBitRegister:mantAReg.i_resetBar
+GReset => nineBitRegister:mantBReg.i_resetBar
+GReset => nineBitShiftRegister:mantSReg.i_reset
+SignA => o_signS~0.IN0
+SignB => o_signS~0.IN1
+MantissaA[0] => eightBitComparator:expoAComp.i_B[0]
+MantissaA[0] => nineBitRegister:mantAReg.i_Value[0]
+MantissaA[1] => eightBitComparator:expoAComp.i_B[1]
+MantissaA[1] => nineBitRegister:mantAReg.i_Value[1]
+MantissaA[2] => eightBitComparator:expoAComp.i_B[2]
+MantissaA[2] => nineBitRegister:mantAReg.i_Value[2]
+MantissaA[3] => eightBitComparator:expoAComp.i_B[3]
+MantissaA[3] => nineBitRegister:mantAReg.i_Value[3]
+MantissaA[4] => eightBitComparator:expoAComp.i_B[4]
+MantissaA[4] => nineBitRegister:mantAReg.i_Value[4]
+MantissaA[5] => eightBitComparator:expoAComp.i_B[5]
+MantissaA[5] => nineBitRegister:mantAReg.i_Value[5]
+MantissaA[6] => eightBitComparator:expoAComp.i_B[6]
+MantissaA[6] => nineBitRegister:mantAReg.i_Value[6]
+MantissaA[7] => eightBitComparator:expoAComp.i_B[7]
+MantissaA[7] => nineBitRegister:mantAReg.i_Value[7]
+MantissaB[0] => eightBitComparator:expoBComp.i_B[0]
+MantissaB[0] => nineBitRegister:mantBReg.i_Value[0]
+MantissaB[1] => eightBitComparator:expoBComp.i_B[1]
+MantissaB[1] => nineBitRegister:mantBReg.i_Value[1]
+MantissaB[2] => eightBitComparator:expoBComp.i_B[2]
+MantissaB[2] => nineBitRegister:mantBReg.i_Value[2]
+MantissaB[3] => eightBitComparator:expoBComp.i_B[3]
+MantissaB[3] => nineBitRegister:mantBReg.i_Value[3]
+MantissaB[4] => eightBitComparator:expoBComp.i_B[4]
+MantissaB[4] => nineBitRegister:mantBReg.i_Value[4]
+MantissaB[5] => eightBitComparator:expoBComp.i_B[5]
+MantissaB[5] => nineBitRegister:mantBReg.i_Value[5]
+MantissaB[6] => eightBitComparator:expoBComp.i_B[6]
+MantissaB[6] => nineBitRegister:mantBReg.i_Value[6]
+MantissaB[7] => eightBitComparator:expoBComp.i_B[7]
+MantissaB[7] => nineBitRegister:mantBReg.i_Value[7]
+ExponentA[0] => sevenBitRegister:expoAReg.i_Value[0]
+ExponentA[0] => eightBitComparator:expoAComp.i_A[0]
+ExponentA[0] => eightBitAdder:expoAdder1.i_a[0]
+ExponentA[1] => sevenBitRegister:expoAReg.i_Value[1]
+ExponentA[1] => eightBitComparator:expoAComp.i_A[1]
+ExponentA[1] => eightBitAdder:expoAdder1.i_a[1]
+ExponentA[2] => sevenBitRegister:expoAReg.i_Value[2]
+ExponentA[2] => eightBitComparator:expoAComp.i_A[2]
+ExponentA[2] => eightBitAdder:expoAdder1.i_a[2]
+ExponentA[3] => sevenBitRegister:expoAReg.i_Value[3]
+ExponentA[3] => eightBitComparator:expoAComp.i_A[3]
+ExponentA[3] => eightBitAdder:expoAdder1.i_a[3]
+ExponentA[4] => sevenBitRegister:expoAReg.i_Value[4]
+ExponentA[4] => eightBitComparator:expoAComp.i_A[4]
+ExponentA[4] => eightBitAdder:expoAdder1.i_a[4]
+ExponentA[5] => sevenBitRegister:expoAReg.i_Value[5]
+ExponentA[5] => eightBitComparator:expoAComp.i_A[5]
+ExponentA[5] => eightBitAdder:expoAdder1.i_a[5]
+ExponentA[6] => sevenBitRegister:expoAReg.i_Value[6]
+ExponentA[6] => eightBitComparator:expoAComp.i_A[6]
+ExponentA[6] => eightBitAdder:expoAdder1.i_a[6]
+ExponentB[0] => sevenBitRegister:expoBReg.i_Value[0]
+ExponentB[0] => eightBitComparator:expoBComp.i_A[0]
+ExponentB[0] => eightBitAdder:expoAdder1.i_b[0]
+ExponentB[1] => sevenBitRegister:expoBReg.i_Value[1]
+ExponentB[1] => eightBitComparator:expoBComp.i_A[1]
+ExponentB[1] => eightBitAdder:expoAdder1.i_b[1]
+ExponentB[2] => sevenBitRegister:expoBReg.i_Value[2]
+ExponentB[2] => eightBitComparator:expoBComp.i_A[2]
+ExponentB[2] => eightBitAdder:expoAdder1.i_b[2]
+ExponentB[3] => sevenBitRegister:expoBReg.i_Value[3]
+ExponentB[3] => eightBitComparator:expoBComp.i_A[3]
+ExponentB[3] => eightBitAdder:expoAdder1.i_b[3]
+ExponentB[4] => sevenBitRegister:expoBReg.i_Value[4]
+ExponentB[4] => eightBitComparator:expoBComp.i_A[4]
+ExponentB[4] => eightBitAdder:expoAdder1.i_b[4]
+ExponentB[5] => sevenBitRegister:expoBReg.i_Value[5]
+ExponentB[5] => eightBitComparator:expoBComp.i_A[5]
+ExponentB[5] => eightBitAdder:expoAdder1.i_b[5]
+ExponentB[6] => sevenBitRegister:expoBReg.i_Value[6]
+ExponentB[6] => eightBitComparator:expoBComp.i_A[6]
+ExponentB[6] => eightBitAdder:expoAdder1.i_b[6]
+loadExA => sevenBitRegister:expoAReg.i_load
+loadExB => sevenBitRegister:expoBReg.i_load
+loadExS => sevenBitRegister:expoSReg.i_load
+clearExS => ~NO_FANOUT~
+IncEx => mux2to1_8bit:incrementMux1.C_in
+IncEx => mux2to1_8bit:incrementMux2.C_in
+loadMantA => nineBitRegister:mantAReg.i_load
+loadMantB => nineBitRegister:mantBReg.i_load
+loadMantS => nineBitShiftRegister:mantSReg.i_load
+ClearMantS => nineBitShiftRegister:mantSReg.i_clear
+ShiftMantS => nineBitShiftRegister:mantSReg.i_shiftRight
+SignOut <= o_signS~0.DB_MAX_OUTPUT_PORT_TYPE
+Overflow <= eightBitAdder:expoAdder2.o_Value[7]
+ExponentOut[0] <= sevenBitRegister:expoSReg.o_Value[0]
+ExponentOut[1] <= sevenBitRegister:expoSReg.o_Value[1]
+ExponentOut[2] <= sevenBitRegister:expoSReg.o_Value[2]
+ExponentOut[3] <= sevenBitRegister:expoSReg.o_Value[3]
+ExponentOut[4] <= sevenBitRegister:expoSReg.o_Value[4]
+ExponentOut[5] <= sevenBitRegister:expoSReg.o_Value[5]
+ExponentOut[6] <= sevenBitRegister:expoSReg.o_Value[6]
+MantissaOut[0] <= nineBitShiftRegister:mantSReg.o_value[0]
+MantissaOut[1] <= nineBitShiftRegister:mantSReg.o_value[1]
+MantissaOut[2] <= nineBitShiftRegister:mantSReg.o_value[2]
+MantissaOut[3] <= nineBitShiftRegister:mantSReg.o_value[3]
+MantissaOut[4] <= nineBitShiftRegister:mantSReg.o_value[4]
+MantissaOut[5] <= nineBitShiftRegister:mantSReg.o_value[5]
+MantissaOut[6] <= nineBitShiftRegister:mantSReg.o_value[6]
+MantissaOut[7] <= nineBitShiftRegister:mantSReg.o_value[7]
+ZeroEq1 <= eightBitComparator:expoAComp.o_EQ
+ZeroEq2 <= eightBitComparator:expoBComp.o_EQ
+GT2 <= multiplier_9bit:multiplier.S[17]
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg
+i_resetBar => enARdFF_2:b6.i_resetBar
+i_resetBar => enARdFF_2:b5.i_resetBar
+i_resetBar => enARdFF_2:b4.i_resetBar
+i_resetBar => enARdFF_2:b3.i_resetBar
+i_resetBar => enARdFF_2:b2.i_resetBar
+i_resetBar => enARdFF_2:b1.i_resetBar
+i_resetBar => enARdFF_2:b0.i_resetBar
+i_load => enARdFF_2:b6.i_enable
+i_load => enARdFF_2:b5.i_enable
+i_load => enARdFF_2:b4.i_enable
+i_load => enARdFF_2:b3.i_enable
+i_load => enARdFF_2:b2.i_enable
+i_load => enARdFF_2:b1.i_enable
+i_load => enARdFF_2:b0.i_enable
+i_clock => enARdFF_2:b6.i_clock
+i_clock => enARdFF_2:b5.i_clock
+i_clock => enARdFF_2:b4.i_clock
+i_clock => enARdFF_2:b3.i_clock
+i_clock => enARdFF_2:b2.i_clock
+i_clock => enARdFF_2:b1.i_clock
+i_clock => enARdFF_2:b0.i_clock
+i_Value[0] => enARdFF_2:b0.i_d
+i_Value[1] => enARdFF_2:b1.i_d
+i_Value[2] => enARdFF_2:b2.i_d
+i_Value[3] => enARdFF_2:b3.i_d
+i_Value[4] => enARdFF_2:b4.i_d
+i_Value[5] => enARdFF_2:b5.i_d
+i_Value[6] => enARdFF_2:b6.i_d
+o_Value[0] <= enARdFF_2:b0.o_q
+o_Value[1] <= enARdFF_2:b1.o_q
+o_Value[2] <= enARdFF_2:b2.o_q
+o_Value[3] <= enARdFF_2:b3.o_q
+o_Value[4] <= enARdFF_2:b4.o_q
+o_Value[5] <= enARdFF_2:b5.o_q
+o_Value[6] <= enARdFF_2:b6.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoAReg|enARdFF_2:b0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg
+i_resetBar => enARdFF_2:b6.i_resetBar
+i_resetBar => enARdFF_2:b5.i_resetBar
+i_resetBar => enARdFF_2:b4.i_resetBar
+i_resetBar => enARdFF_2:b3.i_resetBar
+i_resetBar => enARdFF_2:b2.i_resetBar
+i_resetBar => enARdFF_2:b1.i_resetBar
+i_resetBar => enARdFF_2:b0.i_resetBar
+i_load => enARdFF_2:b6.i_enable
+i_load => enARdFF_2:b5.i_enable
+i_load => enARdFF_2:b4.i_enable
+i_load => enARdFF_2:b3.i_enable
+i_load => enARdFF_2:b2.i_enable
+i_load => enARdFF_2:b1.i_enable
+i_load => enARdFF_2:b0.i_enable
+i_clock => enARdFF_2:b6.i_clock
+i_clock => enARdFF_2:b5.i_clock
+i_clock => enARdFF_2:b4.i_clock
+i_clock => enARdFF_2:b3.i_clock
+i_clock => enARdFF_2:b2.i_clock
+i_clock => enARdFF_2:b1.i_clock
+i_clock => enARdFF_2:b0.i_clock
+i_Value[0] => enARdFF_2:b0.i_d
+i_Value[1] => enARdFF_2:b1.i_d
+i_Value[2] => enARdFF_2:b2.i_d
+i_Value[3] => enARdFF_2:b3.i_d
+i_Value[4] => enARdFF_2:b4.i_d
+i_Value[5] => enARdFF_2:b5.i_d
+i_Value[6] => enARdFF_2:b6.i_d
+o_Value[0] <= enARdFF_2:b0.o_q
+o_Value[1] <= enARdFF_2:b1.o_q
+o_Value[2] <= enARdFF_2:b2.o_q
+o_Value[3] <= enARdFF_2:b3.o_q
+o_Value[4] <= enARdFF_2:b4.o_q
+o_Value[5] <= enARdFF_2:b5.o_q
+o_Value[6] <= enARdFF_2:b6.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoBReg|enARdFF_2:b0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg
+i_resetBar => enARdFF_2:b6.i_resetBar
+i_resetBar => enARdFF_2:b5.i_resetBar
+i_resetBar => enARdFF_2:b4.i_resetBar
+i_resetBar => enARdFF_2:b3.i_resetBar
+i_resetBar => enARdFF_2:b2.i_resetBar
+i_resetBar => enARdFF_2:b1.i_resetBar
+i_resetBar => enARdFF_2:b0.i_resetBar
+i_load => enARdFF_2:b6.i_enable
+i_load => enARdFF_2:b5.i_enable
+i_load => enARdFF_2:b4.i_enable
+i_load => enARdFF_2:b3.i_enable
+i_load => enARdFF_2:b2.i_enable
+i_load => enARdFF_2:b1.i_enable
+i_load => enARdFF_2:b0.i_enable
+i_clock => enARdFF_2:b6.i_clock
+i_clock => enARdFF_2:b5.i_clock
+i_clock => enARdFF_2:b4.i_clock
+i_clock => enARdFF_2:b3.i_clock
+i_clock => enARdFF_2:b2.i_clock
+i_clock => enARdFF_2:b1.i_clock
+i_clock => enARdFF_2:b0.i_clock
+i_Value[0] => enARdFF_2:b0.i_d
+i_Value[1] => enARdFF_2:b1.i_d
+i_Value[2] => enARdFF_2:b2.i_d
+i_Value[3] => enARdFF_2:b3.i_d
+i_Value[4] => enARdFF_2:b4.i_d
+i_Value[5] => enARdFF_2:b5.i_d
+i_Value[6] => enARdFF_2:b6.i_d
+o_Value[0] <= enARdFF_2:b0.o_q
+o_Value[1] <= enARdFF_2:b1.o_q
+o_Value[2] <= enARdFF_2:b2.o_q
+o_Value[3] <= enARdFF_2:b3.o_q
+o_Value[4] <= enARdFF_2:b4.o_q
+o_Value[5] <= enARdFF_2:b5.o_q
+o_Value[6] <= enARdFF_2:b6.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|sevenBitRegister:expoSReg|enARdFF_2:b0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp
+i_A[0] => o_EQ~7.IN1
+i_A[0] => oneBitComparator:comp0.i_Ai
+i_A[1] => o_EQ~6.IN1
+i_A[1] => oneBitComparator:comp1.i_Ai
+i_A[2] => o_EQ~5.IN1
+i_A[2] => oneBitComparator:comp2.i_Ai
+i_A[3] => o_EQ~4.IN1
+i_A[3] => oneBitComparator:comp3.i_Ai
+i_A[4] => o_EQ~3.IN1
+i_A[4] => oneBitComparator:comp4.i_Ai
+i_A[5] => o_EQ~2.IN1
+i_A[5] => oneBitComparator:comp5.i_Ai
+i_A[6] => o_EQ~1.IN0
+i_A[6] => oneBitComparator:comp6.i_Ai
+i_A[7] => o_EQ~1.IN1
+i_A[7] => oneBitComparator:comp7.i_Ai
+i_B[0] => o_EQ~15.IN1
+i_B[0] => oneBitComparator:comp0.i_Bi
+i_B[1] => o_EQ~14.IN1
+i_B[1] => oneBitComparator:comp1.i_Bi
+i_B[2] => o_EQ~13.IN1
+i_B[2] => oneBitComparator:comp2.i_Bi
+i_B[3] => o_EQ~12.IN1
+i_B[3] => oneBitComparator:comp3.i_Bi
+i_B[4] => o_EQ~11.IN1
+i_B[4] => oneBitComparator:comp4.i_Bi
+i_B[5] => o_EQ~10.IN1
+i_B[5] => oneBitComparator:comp5.i_Bi
+i_B[6] => o_EQ~9.IN0
+i_B[6] => oneBitComparator:comp6.i_Bi
+i_B[7] => o_EQ~9.IN1
+i_B[7] => oneBitComparator:comp7.i_Bi
+o_GT <= oneBitComparator:comp0.o_GT
+o_LT <= oneBitComparator:comp0.o_LT
+o_EQ <= o_EQ~16.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp7
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp6
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp5
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp4
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp3
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp2
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp1
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoAComp|oneBitComparator:comp0
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp
+i_A[0] => o_EQ~7.IN1
+i_A[0] => oneBitComparator:comp0.i_Ai
+i_A[1] => o_EQ~6.IN1
+i_A[1] => oneBitComparator:comp1.i_Ai
+i_A[2] => o_EQ~5.IN1
+i_A[2] => oneBitComparator:comp2.i_Ai
+i_A[3] => o_EQ~4.IN1
+i_A[3] => oneBitComparator:comp3.i_Ai
+i_A[4] => o_EQ~3.IN1
+i_A[4] => oneBitComparator:comp4.i_Ai
+i_A[5] => o_EQ~2.IN1
+i_A[5] => oneBitComparator:comp5.i_Ai
+i_A[6] => o_EQ~1.IN0
+i_A[6] => oneBitComparator:comp6.i_Ai
+i_A[7] => o_EQ~1.IN1
+i_A[7] => oneBitComparator:comp7.i_Ai
+i_B[0] => o_EQ~15.IN1
+i_B[0] => oneBitComparator:comp0.i_Bi
+i_B[1] => o_EQ~14.IN1
+i_B[1] => oneBitComparator:comp1.i_Bi
+i_B[2] => o_EQ~13.IN1
+i_B[2] => oneBitComparator:comp2.i_Bi
+i_B[3] => o_EQ~12.IN1
+i_B[3] => oneBitComparator:comp3.i_Bi
+i_B[4] => o_EQ~11.IN1
+i_B[4] => oneBitComparator:comp4.i_Bi
+i_B[5] => o_EQ~10.IN1
+i_B[5] => oneBitComparator:comp5.i_Bi
+i_B[6] => o_EQ~9.IN0
+i_B[6] => oneBitComparator:comp6.i_Bi
+i_B[7] => o_EQ~9.IN1
+i_B[7] => oneBitComparator:comp7.i_Bi
+o_GT <= oneBitComparator:comp0.o_GT
+o_LT <= oneBitComparator:comp0.o_LT
+o_EQ <= o_EQ~16.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp7
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp6
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp5
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp4
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp3
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp2
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp1
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitComparator:expoBComp|oneBitComparator:comp0
+i_GTPrevious => int_GT2.IN0
+i_GTPrevious => int_GT1~0.IN0
+i_GTPrevious => int_LT2.IN0
+i_LTPrevious => int_LT2.IN1
+i_LTPrevious => int_GT1~0.IN1
+i_LTPrevious => int_GT2.IN1
+i_Ai => int_GT1~1.IN1
+i_Ai => int_LT1~0.IN1
+i_Bi => int_LT1.IN1
+i_Bi => int_GT1.IN1
+o_GT <= int_GT~0.DB_MAX_OUTPUT_PORT_TYPE
+o_LT <= int_LT~0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitAdder:expoAdder1
+i_a[0] => o_Value~0.IN0
+i_a[0] => carry~0.IN0
+i_a[0] => carry~1.IN0
+i_a[1] => o_Value~2.IN0
+i_a[1] => carry~4.IN0
+i_a[1] => carry~5.IN1
+i_a[2] => o_Value~4.IN0
+i_a[2] => carry~8.IN0
+i_a[2] => carry~9.IN1
+i_a[3] => o_Value~6.IN0
+i_a[3] => carry~12.IN0
+i_a[3] => carry~13.IN1
+i_a[4] => o_Value~8.IN0
+i_a[4] => carry~16.IN0
+i_a[4] => carry~17.IN1
+i_a[5] => o_Value~10.IN0
+i_a[5] => carry~20.IN0
+i_a[5] => carry~21.IN1
+i_a[6] => o_Value~12.IN0
+i_a[6] => carry~24.IN0
+i_a[6] => carry~25.IN1
+i_a[7] => o_Value~14.IN0
+i_a[7] => carry~28.IN0
+i_a[7] => carry~29.IN1
+i_b[0] => o_Value~0.IN1
+i_b[0] => carry~0.IN1
+i_b[0] => carry~3.IN0
+i_b[1] => o_Value~2.IN1
+i_b[1] => carry~4.IN1
+i_b[1] => carry~7.IN1
+i_b[2] => o_Value~4.IN1
+i_b[2] => carry~8.IN1
+i_b[2] => carry~11.IN1
+i_b[3] => o_Value~6.IN1
+i_b[3] => carry~12.IN1
+i_b[3] => carry~15.IN1
+i_b[4] => o_Value~8.IN1
+i_b[4] => carry~16.IN1
+i_b[4] => carry~19.IN1
+i_b[5] => o_Value~10.IN1
+i_b[5] => carry~20.IN1
+i_b[5] => carry~23.IN1
+i_b[6] => o_Value~12.IN1
+i_b[6] => carry~24.IN1
+i_b[6] => carry~27.IN1
+i_b[7] => o_Value~14.IN1
+i_b[7] => carry~28.IN1
+i_b[7] => carry~31.IN1
+i_cin => o_Value~1.IN1
+i_cin => carry~1.IN1
+i_cin => carry~3.IN1
+o_cout <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[0] <= o_Value~1.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[1] <= o_Value~3.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[2] <= o_Value~5.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[3] <= o_Value~7.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[4] <= o_Value~9.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[5] <= o_Value~11.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[6] <= o_Value~13.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[7] <= o_Value~15.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux1|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_8bit:incrementMux2|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|eightBitAdder:expoAdder2
+i_a[0] => o_Value~0.IN0
+i_a[0] => carry~0.IN0
+i_a[0] => carry~1.IN0
+i_a[1] => o_Value~2.IN0
+i_a[1] => carry~4.IN0
+i_a[1] => carry~5.IN1
+i_a[2] => o_Value~4.IN0
+i_a[2] => carry~8.IN0
+i_a[2] => carry~9.IN1
+i_a[3] => o_Value~6.IN0
+i_a[3] => carry~12.IN0
+i_a[3] => carry~13.IN1
+i_a[4] => o_Value~8.IN0
+i_a[4] => carry~16.IN0
+i_a[4] => carry~17.IN1
+i_a[5] => o_Value~10.IN0
+i_a[5] => carry~20.IN0
+i_a[5] => carry~21.IN1
+i_a[6] => o_Value~12.IN0
+i_a[6] => carry~24.IN0
+i_a[6] => carry~25.IN1
+i_a[7] => o_Value~14.IN0
+i_a[7] => carry~28.IN0
+i_a[7] => carry~29.IN1
+i_b[0] => o_Value~0.IN1
+i_b[0] => carry~0.IN1
+i_b[0] => carry~3.IN0
+i_b[1] => o_Value~2.IN1
+i_b[1] => carry~4.IN1
+i_b[1] => carry~7.IN1
+i_b[2] => o_Value~4.IN1
+i_b[2] => carry~8.IN1
+i_b[2] => carry~11.IN1
+i_b[3] => o_Value~6.IN1
+i_b[3] => carry~12.IN1
+i_b[3] => carry~15.IN1
+i_b[4] => o_Value~8.IN1
+i_b[4] => carry~16.IN1
+i_b[4] => carry~19.IN1
+i_b[5] => o_Value~10.IN1
+i_b[5] => carry~20.IN1
+i_b[5] => carry~23.IN1
+i_b[6] => o_Value~12.IN1
+i_b[6] => carry~24.IN1
+i_b[6] => carry~27.IN1
+i_b[7] => o_Value~14.IN1
+i_b[7] => carry~28.IN1
+i_b[7] => carry~31.IN1
+i_cin => o_Value~1.IN1
+i_cin => carry~1.IN1
+i_cin => carry~3.IN1
+o_cout <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[0] <= o_Value~1.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[1] <= o_Value~3.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[2] <= o_Value~5.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[3] <= o_Value~7.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[4] <= o_Value~9.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[5] <= o_Value~11.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[6] <= o_Value~13.DB_MAX_OUTPUT_PORT_TYPE
+o_Value[7] <= o_Value~15.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|mux2to1_7bit:overflowMux|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg
+i_resetBar => enARdFF_2:b8.i_resetBar
+i_resetBar => enARdFF_2:b7.i_resetBar
+i_resetBar => enARdFF_2:b6.i_resetBar
+i_resetBar => enARdFF_2:b5.i_resetBar
+i_resetBar => enARdFF_2:b4.i_resetBar
+i_resetBar => enARdFF_2:b3.i_resetBar
+i_resetBar => enARdFF_2:b2.i_resetBar
+i_resetBar => enARdFF_2:b1.i_resetBar
+i_resetBar => enARdFF_2:b0.i_resetBar
+i_load => enARdFF_2:b8.i_enable
+i_load => enARdFF_2:b7.i_enable
+i_load => enARdFF_2:b6.i_enable
+i_load => enARdFF_2:b5.i_enable
+i_load => enARdFF_2:b4.i_enable
+i_load => enARdFF_2:b3.i_enable
+i_load => enARdFF_2:b2.i_enable
+i_load => enARdFF_2:b1.i_enable
+i_load => enARdFF_2:b0.i_enable
+i_clock => enARdFF_2:b8.i_clock
+i_clock => enARdFF_2:b7.i_clock
+i_clock => enARdFF_2:b6.i_clock
+i_clock => enARdFF_2:b5.i_clock
+i_clock => enARdFF_2:b4.i_clock
+i_clock => enARdFF_2:b3.i_clock
+i_clock => enARdFF_2:b2.i_clock
+i_clock => enARdFF_2:b1.i_clock
+i_clock => enARdFF_2:b0.i_clock
+i_Value[0] => enARdFF_2:b0.i_d
+i_Value[1] => enARdFF_2:b1.i_d
+i_Value[2] => enARdFF_2:b2.i_d
+i_Value[3] => enARdFF_2:b3.i_d
+i_Value[4] => enARdFF_2:b4.i_d
+i_Value[5] => enARdFF_2:b5.i_d
+i_Value[6] => enARdFF_2:b6.i_d
+i_Value[7] => enARdFF_2:b7.i_d
+i_Value[8] => enARdFF_2:b8.i_d
+o_Value[0] <= enARdFF_2:b0.o_q
+o_Value[1] <= enARdFF_2:b1.o_q
+o_Value[2] <= enARdFF_2:b2.o_q
+o_Value[3] <= enARdFF_2:b3.o_q
+o_Value[4] <= enARdFF_2:b4.o_q
+o_Value[5] <= enARdFF_2:b5.o_q
+o_Value[6] <= enARdFF_2:b6.o_q
+o_Value[7] <= enARdFF_2:b7.o_q
+o_Value[8] <= enARdFF_2:b8.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b8
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b7
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantAReg|enARdFF_2:b0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg
+i_resetBar => enARdFF_2:b8.i_resetBar
+i_resetBar => enARdFF_2:b7.i_resetBar
+i_resetBar => enARdFF_2:b6.i_resetBar
+i_resetBar => enARdFF_2:b5.i_resetBar
+i_resetBar => enARdFF_2:b4.i_resetBar
+i_resetBar => enARdFF_2:b3.i_resetBar
+i_resetBar => enARdFF_2:b2.i_resetBar
+i_resetBar => enARdFF_2:b1.i_resetBar
+i_resetBar => enARdFF_2:b0.i_resetBar
+i_load => enARdFF_2:b8.i_enable
+i_load => enARdFF_2:b7.i_enable
+i_load => enARdFF_2:b6.i_enable
+i_load => enARdFF_2:b5.i_enable
+i_load => enARdFF_2:b4.i_enable
+i_load => enARdFF_2:b3.i_enable
+i_load => enARdFF_2:b2.i_enable
+i_load => enARdFF_2:b1.i_enable
+i_load => enARdFF_2:b0.i_enable
+i_clock => enARdFF_2:b8.i_clock
+i_clock => enARdFF_2:b7.i_clock
+i_clock => enARdFF_2:b6.i_clock
+i_clock => enARdFF_2:b5.i_clock
+i_clock => enARdFF_2:b4.i_clock
+i_clock => enARdFF_2:b3.i_clock
+i_clock => enARdFF_2:b2.i_clock
+i_clock => enARdFF_2:b1.i_clock
+i_clock => enARdFF_2:b0.i_clock
+i_Value[0] => enARdFF_2:b0.i_d
+i_Value[1] => enARdFF_2:b1.i_d
+i_Value[2] => enARdFF_2:b2.i_d
+i_Value[3] => enARdFF_2:b3.i_d
+i_Value[4] => enARdFF_2:b4.i_d
+i_Value[5] => enARdFF_2:b5.i_d
+i_Value[6] => enARdFF_2:b6.i_d
+i_Value[7] => enARdFF_2:b7.i_d
+i_Value[8] => enARdFF_2:b8.i_d
+o_Value[0] <= enARdFF_2:b0.o_q
+o_Value[1] <= enARdFF_2:b1.o_q
+o_Value[2] <= enARdFF_2:b2.o_q
+o_Value[3] <= enARdFF_2:b3.o_q
+o_Value[4] <= enARdFF_2:b4.o_q
+o_Value[5] <= enARdFF_2:b5.o_q
+o_Value[6] <= enARdFF_2:b6.o_q
+o_Value[7] <= enARdFF_2:b7.o_q
+o_Value[8] <= enARdFF_2:b8.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b8
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b7
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitRegister:mantBReg|enARdFF_2:b0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier
+A[0] => mux2to1_9bit:mux0.C_in
+A[1] => mux2to1_9bit:mux1.C_in
+A[2] => mux2to1_9bit:mux2.C_in
+A[3] => mux2to1_9bit:mux3.C_in
+A[4] => mux2to1_9bit:mux4.C_in
+A[5] => mux2to1_9bit:mux5.C_in
+A[6] => mux2to1_9bit:mux6.C_in
+A[7] => mux2to1_9bit:mux7.C_in
+A[8] => mux2to1_9bit:mux8.C_in
+B[0] => mux2to1_9bit:mux0.B[0]
+B[0] => mux2to1_9bit:mux1.B[0]
+B[0] => mux2to1_9bit:mux2.B[0]
+B[0] => mux2to1_9bit:mux3.B[0]
+B[0] => mux2to1_9bit:mux4.B[0]
+B[0] => mux2to1_9bit:mux5.B[0]
+B[0] => mux2to1_9bit:mux6.B[0]
+B[0] => mux2to1_9bit:mux7.B[0]
+B[0] => mux2to1_9bit:mux8.B[0]
+B[1] => mux2to1_9bit:mux0.B[1]
+B[1] => mux2to1_9bit:mux1.B[1]
+B[1] => mux2to1_9bit:mux2.B[1]
+B[1] => mux2to1_9bit:mux3.B[1]
+B[1] => mux2to1_9bit:mux4.B[1]
+B[1] => mux2to1_9bit:mux5.B[1]
+B[1] => mux2to1_9bit:mux6.B[1]
+B[1] => mux2to1_9bit:mux7.B[1]
+B[1] => mux2to1_9bit:mux8.B[1]
+B[2] => mux2to1_9bit:mux0.B[2]
+B[2] => mux2to1_9bit:mux1.B[2]
+B[2] => mux2to1_9bit:mux2.B[2]
+B[2] => mux2to1_9bit:mux3.B[2]
+B[2] => mux2to1_9bit:mux4.B[2]
+B[2] => mux2to1_9bit:mux5.B[2]
+B[2] => mux2to1_9bit:mux6.B[2]
+B[2] => mux2to1_9bit:mux7.B[2]
+B[2] => mux2to1_9bit:mux8.B[2]
+B[3] => mux2to1_9bit:mux0.B[3]
+B[3] => mux2to1_9bit:mux1.B[3]
+B[3] => mux2to1_9bit:mux2.B[3]
+B[3] => mux2to1_9bit:mux3.B[3]
+B[3] => mux2to1_9bit:mux4.B[3]
+B[3] => mux2to1_9bit:mux5.B[3]
+B[3] => mux2to1_9bit:mux6.B[3]
+B[3] => mux2to1_9bit:mux7.B[3]
+B[3] => mux2to1_9bit:mux8.B[3]
+B[4] => mux2to1_9bit:mux0.B[4]
+B[4] => mux2to1_9bit:mux1.B[4]
+B[4] => mux2to1_9bit:mux2.B[4]
+B[4] => mux2to1_9bit:mux3.B[4]
+B[4] => mux2to1_9bit:mux4.B[4]
+B[4] => mux2to1_9bit:mux5.B[4]
+B[4] => mux2to1_9bit:mux6.B[4]
+B[4] => mux2to1_9bit:mux7.B[4]
+B[4] => mux2to1_9bit:mux8.B[4]
+B[5] => mux2to1_9bit:mux0.B[5]
+B[5] => mux2to1_9bit:mux1.B[5]
+B[5] => mux2to1_9bit:mux2.B[5]
+B[5] => mux2to1_9bit:mux3.B[5]
+B[5] => mux2to1_9bit:mux4.B[5]
+B[5] => mux2to1_9bit:mux5.B[5]
+B[5] => mux2to1_9bit:mux6.B[5]
+B[5] => mux2to1_9bit:mux7.B[5]
+B[5] => mux2to1_9bit:mux8.B[5]
+B[6] => mux2to1_9bit:mux0.B[6]
+B[6] => mux2to1_9bit:mux1.B[6]
+B[6] => mux2to1_9bit:mux2.B[6]
+B[6] => mux2to1_9bit:mux3.B[6]
+B[6] => mux2to1_9bit:mux4.B[6]
+B[6] => mux2to1_9bit:mux5.B[6]
+B[6] => mux2to1_9bit:mux6.B[6]
+B[6] => mux2to1_9bit:mux7.B[6]
+B[6] => mux2to1_9bit:mux8.B[6]
+B[7] => mux2to1_9bit:mux0.B[7]
+B[7] => mux2to1_9bit:mux1.B[7]
+B[7] => mux2to1_9bit:mux2.B[7]
+B[7] => mux2to1_9bit:mux3.B[7]
+B[7] => mux2to1_9bit:mux4.B[7]
+B[7] => mux2to1_9bit:mux5.B[7]
+B[7] => mux2to1_9bit:mux6.B[7]
+B[7] => mux2to1_9bit:mux7.B[7]
+B[7] => mux2to1_9bit:mux8.B[7]
+B[8] => mux2to1_9bit:mux0.B[8]
+B[8] => mux2to1_9bit:mux1.B[8]
+B[8] => mux2to1_9bit:mux2.B[8]
+B[8] => mux2to1_9bit:mux3.B[8]
+B[8] => mux2to1_9bit:mux4.B[8]
+B[8] => mux2to1_9bit:mux5.B[8]
+B[8] => mux2to1_9bit:mux6.B[8]
+B[8] => mux2to1_9bit:mux7.B[8]
+B[8] => mux2to1_9bit:mux8.B[8]
+S[0] <= nineBitAdder:SUMS0.S[0]
+S[1] <= nineBitAdder:SUMS1.S[0]
+S[2] <= nineBitAdder:SUMS2.S[0]
+S[3] <= nineBitAdder:SUMS3.S[0]
+S[4] <= nineBitAdder:SUMS4.S[0]
+S[5] <= nineBitAdder:SUMS5.S[0]
+S[6] <= nineBitAdder:SUMS6.S[0]
+S[7] <= nineBitAdder:SUMS7.S[0]
+S[8] <= nineBitAdder:SUMS8.S[0]
+S[9] <= nineBitAdder:SUMS8.S[1]
+S[10] <= nineBitAdder:SUMS8.S[2]
+S[11] <= nineBitAdder:SUMS8.S[3]
+S[12] <= nineBitAdder:SUMS8.S[4]
+S[13] <= nineBitAdder:SUMS8.S[5]
+S[14] <= nineBitAdder:SUMS8.S[6]
+S[15] <= nineBitAdder:SUMS8.S[7]
+S[16] <= nineBitAdder:SUMS8.S[8]
+S[17] <= nineBitAdder:SUMS8.C_out
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux0|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux1|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux2|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux3|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux4|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux5|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux6|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux7|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8
+A[0] => mux2to1_1bit:mux0.A
+A[1] => mux2to1_1bit:mux1.A
+A[2] => mux2to1_1bit:mux2.A
+A[3] => mux2to1_1bit:mux3.A
+A[4] => mux2to1_1bit:mux4.A
+A[5] => mux2to1_1bit:mux5.A
+A[6] => mux2to1_1bit:mux6.A
+A[7] => mux2to1_1bit:mux7.A
+A[8] => mux2to1_1bit:mux8.A
+B[0] => mux2to1_1bit:mux0.B
+B[1] => mux2to1_1bit:mux1.B
+B[2] => mux2to1_1bit:mux2.B
+B[3] => mux2to1_1bit:mux3.B
+B[4] => mux2to1_1bit:mux4.B
+B[5] => mux2to1_1bit:mux5.B
+B[6] => mux2to1_1bit:mux6.B
+B[7] => mux2to1_1bit:mux7.B
+B[8] => mux2to1_1bit:mux8.B
+C_in => mux2to1_1bit:mux0.C_in
+C_in => mux2to1_1bit:mux1.C_in
+C_in => mux2to1_1bit:mux2.C_in
+C_in => mux2to1_1bit:mux3.C_in
+C_in => mux2to1_1bit:mux4.C_in
+C_in => mux2to1_1bit:mux5.C_in
+C_in => mux2to1_1bit:mux6.C_in
+C_in => mux2to1_1bit:mux7.C_in
+C_in => mux2to1_1bit:mux8.C_in
+S[0] <= mux2to1_1bit:mux0.S
+S[1] <= mux2to1_1bit:mux1.S
+S[2] <= mux2to1_1bit:mux2.S
+S[3] <= mux2to1_1bit:mux3.S
+S[4] <= mux2to1_1bit:mux4.S
+S[5] <= mux2to1_1bit:mux5.S
+S[6] <= mux2to1_1bit:mux6.S
+S[7] <= mux2to1_1bit:mux7.S
+S[8] <= mux2to1_1bit:mux8.S
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|mux2to1_9bit:mux8|mux2to1_1bit:mux8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS0
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS1
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS2
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS3
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS4
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS5
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS6
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS7
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|multiplier_9bit:multiplier|nineBitAdder:SUMS8
+A[0] => S~0.IN0
+A[0] => carry~0.IN0
+A[0] => carry~1.IN0
+A[1] => S~2.IN0
+A[1] => carry~4.IN0
+A[1] => carry~5.IN1
+A[2] => S~4.IN0
+A[2] => carry~8.IN0
+A[2] => carry~9.IN1
+A[3] => S~6.IN0
+A[3] => carry~12.IN0
+A[3] => carry~13.IN1
+A[4] => S~8.IN0
+A[4] => carry~16.IN0
+A[4] => carry~17.IN1
+A[5] => S~10.IN0
+A[5] => carry~20.IN0
+A[5] => carry~21.IN1
+A[6] => S~12.IN0
+A[6] => carry~24.IN0
+A[6] => carry~25.IN1
+A[7] => S~14.IN0
+A[7] => carry~28.IN0
+A[7] => carry~29.IN1
+A[8] => S~16.IN0
+B[0] => S~0.IN1
+B[0] => carry~0.IN1
+B[0] => carry~3.IN0
+B[1] => S~2.IN1
+B[1] => carry~4.IN1
+B[1] => carry~7.IN1
+B[2] => S~4.IN1
+B[2] => carry~8.IN1
+B[2] => carry~11.IN1
+B[3] => S~6.IN1
+B[3] => carry~12.IN1
+B[3] => carry~15.IN1
+B[4] => S~8.IN1
+B[4] => carry~16.IN1
+B[4] => carry~19.IN1
+B[5] => S~10.IN1
+B[5] => carry~20.IN1
+B[5] => carry~23.IN1
+B[6] => S~12.IN1
+B[6] => carry~24.IN1
+B[6] => carry~27.IN1
+B[7] => S~14.IN1
+B[7] => carry~28.IN1
+B[7] => carry~31.IN1
+B[8] => S~16.IN1
+C_in => S~1.IN1
+C_in => carry~1.IN1
+C_in => carry~3.IN1
+C_out <= carry~32.DB_MAX_OUTPUT_PORT_TYPE
+S[0] <= S~1.DB_MAX_OUTPUT_PORT_TYPE
+S[1] <= S~3.DB_MAX_OUTPUT_PORT_TYPE
+S[2] <= S~5.DB_MAX_OUTPUT_PORT_TYPE
+S[3] <= S~7.DB_MAX_OUTPUT_PORT_TYPE
+S[4] <= S~9.DB_MAX_OUTPUT_PORT_TYPE
+S[5] <= S~11.DB_MAX_OUTPUT_PORT_TYPE
+S[6] <= S~13.DB_MAX_OUTPUT_PORT_TYPE
+S[7] <= S~15.DB_MAX_OUTPUT_PORT_TYPE
+S[8] <= S~17.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg
+i_reset => enardFF_2:dFF8.i_resetBar
+i_reset => enardFF_2:dFF7.i_resetBar
+i_reset => enardFF_2:dFF6.i_resetBar
+i_reset => enardFF_2:dFF5.i_resetBar
+i_reset => enardFF_2:dFF4.i_resetBar
+i_reset => enardFF_2:dFF3.i_resetBar
+i_reset => enardFF_2:dFF2.i_resetBar
+i_reset => enardFF_2:dFF1.i_resetBar
+i_reset => enardFF_2:dFF0.i_resetBar
+i_clock => enardFF_2:dFF8.i_clock
+i_clock => enardFF_2:dFF7.i_clock
+i_clock => enardFF_2:dFF6.i_clock
+i_clock => enardFF_2:dFF5.i_clock
+i_clock => enardFF_2:dFF4.i_clock
+i_clock => enardFF_2:dFF3.i_clock
+i_clock => enardFF_2:dFF2.i_clock
+i_clock => enardFF_2:dFF1.i_clock
+i_clock => enardFF_2:dFF0.i_clock
+i_shiftRight => comb~0.IN0
+i_shiftRight => comb~1.IN0
+i_shiftRight => comb~2.IN0
+i_shiftRight => comb~3.IN0
+i_shiftRight => comb~4.IN0
+i_shiftRight => comb~5.IN0
+i_shiftRight => comb~6.IN0
+i_shiftRight => comb~7.IN0
+i_shiftRight => comb~8.IN0
+i_shiftRight => mux2to1_1bit:mux2to1_8.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_7.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_6.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_5.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_4.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_3.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_2.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_1.C_in
+i_shiftRight => mux2to1_1bit:mux2to1_0.C_in
+i_load => comb~0.IN1
+i_load => comb~1.IN1
+i_load => comb~2.IN1
+i_load => comb~3.IN1
+i_load => comb~4.IN1
+i_load => comb~5.IN1
+i_load => comb~6.IN1
+i_load => comb~7.IN1
+i_load => comb~8.IN1
+i_clear => ~NO_FANOUT~
+i_value[0] => mux2to1_1bit:mux2to1_0.A
+i_value[1] => mux2to1_1bit:mux2to1_1.A
+i_value[2] => mux2to1_1bit:mux2to1_2.A
+i_value[3] => mux2to1_1bit:mux2to1_3.A
+i_value[4] => mux2to1_1bit:mux2to1_4.A
+i_value[5] => mux2to1_1bit:mux2to1_5.A
+i_value[6] => mux2to1_1bit:mux2to1_6.A
+i_value[7] => mux2to1_1bit:mux2to1_7.A
+i_value[8] => ~NO_FANOUT~
+o_value[0] <= enardFF_2:dFF0.o_q
+o_value[1] <= enardFF_2:dFF1.o_q
+o_value[2] <= enardFF_2:dFF2.o_q
+o_value[3] <= enardFF_2:dFF3.o_q
+o_value[4] <= enardFF_2:dFF4.o_q
+o_value[5] <= enardFF_2:dFF5.o_q
+o_value[6] <= enardFF_2:dFF6.o_q
+o_value[7] <= enardFF_2:dFF7.o_q
+o_value[8] <= enardFF_2:dFF8.o_q
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_8
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF8
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_7
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF7
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_6
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_5
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_4
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_3
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_2
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_1
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|mux2to1_1bit:mux2to1_0
+A => S~0.IN0
+B => S~1.IN0
+C_in => S~1.IN1
+C_in => S~0.IN1
+S <= S~2.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMul_Datapath:Datapath|nineBitShiftRegister:mantSReg|enARdFF_2:dFF0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path
+Gclock => enARdFF_2:dFF0.i_clock
+Gclock => enARdFF_2:dFF1.i_clock
+Gclock => enARdFF_2:dFF2.i_clock
+Gclock => enARdFF_2:dFF3.i_clock
+Gclock => enARdFF_2:dFF4.i_clock
+Gclock => enARdFF_2:dFF5.i_clock
+Gclock => enARdFF_2:dFF6.i_clock
+Greset => enARdFF_2:dFF0.i_resetBar
+Greset => enARdFF_2:dFF1.i_resetBar
+Greset => enARdFF_2:dFF2.i_resetBar
+Greset => enARdFF_2:dFF3.i_resetBar
+Greset => enARdFF_2:dFF4.i_resetBar
+Greset => enARdFF_2:dFF5.i_resetBar
+Greset => enARdFF_2:dFF6.i_resetBar
+Overflow => dS5~0.IN1
+Overflow => dS5~2.IN1
+Overflow => dS6~1.IN1
+Overflow => dS6~4.IN1
+ZeroEq1 => dS1~0.IN1
+ZeroEq1 => dS1~2.IN1
+ZeroEq1 => dS2~0.IN0
+ZeroEq2 => dS1~1.IN1
+ZeroEq2 => dS2~0.IN1
+GT2 => dS4.IN1
+GT2 => dS6~3.IN1
+GT2 => dS5~1.IN1
+load0 <= enARdFF_2:dFF0.o_q
+load1 <= enARdFF_2:dFF0.o_q
+load2 <= load2~0.DB_MAX_OUTPUT_PORT_TYPE
+load3 <= enARdFF_2:dFF0.o_q
+load4 <= enARdFF_2:dFF0.o_q
+load5 <= enARdFF_2:dFF3.o_q
+Inc <= enARdFF_2:dFF4.o_q
+clear2 <= enARdFF_2:dFF1.o_q
+clear5 <= clear5~0.DB_MAX_OUTPUT_PORT_TYPE
+shift5 <= enARdFF_2:dFF4.o_q
+done <= enARdFF_2:dFF6.o_q
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF0
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF1
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF2
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF3
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF4
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF5
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|FP_MUL|FpMulControl:Control_Path|enARdFF_2:dFF6
+i_resetBar => int_q.ACLR
+i_d => int_q.DATAIN
+i_enable => int_q.ENA
+i_clock => int_q.CLK
+o_q <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+o_qBar <= int_q.DB_MAX_OUTPUT_PORT_TYPE
+
+
